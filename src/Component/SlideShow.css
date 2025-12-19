@@ -1,0 +1,654 @@
+/* SlideShow.css - Electronic Components Slideshow */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0f0f23 100%);
+    overflow: hidden;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* Circuit Background Animation */
+.circuit-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.circuit-line {
+    position: absolute;
+    width: 2px;
+    height: 50px;
+    background: linear-gradient(180deg, transparent, #00ff88, transparent);
+    animation: circuitFlow 3s infinite linear;
+    opacity: 0.3;
+}
+
+@keyframes circuitFlow {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(600px);
+        opacity: 0;
+    }
+}
+
+/* Title Styling */
+.slideshow-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5),
+                 0 0 40px rgba(0, 255, 136, 0.3);
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.title-icon {
+    display: inline-block;
+    margin: 0 15px;
+    animation: iconPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.5),
+                     0 0 40px rgba(0, 255, 136, 0.3);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(0, 255, 136, 0.8),
+                     0 0 60px rgba(0, 255, 136, 0.5),
+                     0 0 80px rgba(0, 255, 136, 0.3);
+    }
+}
+
+@keyframes iconPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+/* Site Description Section */
+.site-description {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.description-content {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(0, 255, 136, 0.05), rgba(0, 200, 255, 0.05));
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 20px;
+    padding: 30px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.description-content::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(0, 255, 136, 0.03),
+        transparent,
+        rgba(0, 200, 255, 0.03),
+        transparent
+    );
+    animation: rotateGlow 15s linear infinite;
+    pointer-events: none;
+}
+
+.tagline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #00ff88;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 15px;
+    animation: shimmer 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    50% {
+        opacity: 0.8;
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.8), 0 0 40px rgba(0, 255, 136, 0.4);
+    }
+}
+
+.main-description {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.main-description .highlight {
+    color: #00ff88;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.features-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.25);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    animation: featurePop 0.5s ease forwards;
+    opacity: 0;
+}
+
+.feature-item:nth-child(1) { animation-delay: 0.1s; }
+.feature-item:nth-child(2) { animation-delay: 0.2s; }
+.feature-item:nth-child(3) { animation-delay: 0.3s; }
+.feature-item:nth-child(4) { animation-delay: 0.4s; }
+.feature-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes featurePop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.feature-item:hover {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.2);
+}
+
+.feature-item .feature-icon {
+    font-size: 1.2rem;
+}
+
+.feature-item .feature-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+}
+
+/* Slide Wrapper */
+.slide-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    perspective: 1000px;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    font-size: 2.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.nav-btn:hover {
+    background: rgba(0, 255, 136, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+.nav-btn span {
+    line-height: 1;
+    margin-top: -4px;
+}
+
+/* Slide Card */
+.slide-card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(15, 15, 35, 0.95));
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(0, 255, 136, 0.2);
+}
+
+.slide-enter {
+    animation: slideIn 0.5s ease forwards;
+}
+
+.slide-exit {
+    animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px) rotateY(-15deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100px) rotateY(15deg);
+    }
+}
+
+/* Card Glow Effect */
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(0, 255, 136, 0.1),
+        transparent,
+        rgba(0, 200, 255, 0.1),
+        transparent
+    );
+    animation: rotateGlow 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Card Header */
+.card-header {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.component-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: #0a0a1a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+}
+
+.component-visual {
+    font-size: 4rem;
+    margin: 10px 0;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+
+.component-visual img {
+    max-width: 180px;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 10px;
+    filter: drop-shadow(0 4px 15px rgba(0, 255, 136, 0.3));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.component-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 10px 0 5px;
+    letter-spacing: 2px;
+}
+
+.component-desc {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Card Body - Specs Grid */
+.card-body {
+    position: relative;
+    z-index: 1;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.spec-item {
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.spec-item:hover {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.4);
+    transform: scale(1.02);
+}
+
+.spec-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #00ff88;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.spec-value {
+    display: block;
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Price Section */
+.price-section {
+    background: linear-gradient(135deg, rgba(255, 200, 0, 0.15), rgba(255, 150, 0, 0.1));
+    border: 1px solid rgba(255, 200, 0, 0.3);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: pricePulse 2s ease-in-out infinite;
+}
+
+@keyframes pricePulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 200, 0, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 200, 0, 0.4);
+    }
+}
+
+.price-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffc800;
+    text-shadow: 0 0 10px rgba(255, 200, 0, 0.5);
+}
+
+/* Slide Indicators */
+.slide-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(0, 255, 136, 0.5);
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.indicator:hover {
+    background: rgba(0, 255, 136, 0.3);
+    transform: scale(1.2);
+}
+
+.indicator.active {
+    background: #00ff88;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    transform: scale(1.2);
+}
+
+/* Slide Counter */
+.slide-counter {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slideshow-container {
+        padding: 30px 15px;
+        min-height: auto;
+    }
+
+    .slideshow-title {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .site-description {
+        margin-bottom: 30px;
+    }
+
+    .description-content {
+        padding: 20px;
+    }
+
+    .tagline {
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+    }
+
+    .main-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .features-row {
+        gap: 10px;
+    }
+
+    .feature-item {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+
+    .feature-item .feature-icon {
+        font-size: 1rem;
+    }
+
+    .feature-item .feature-text {
+        font-size: 0.8rem;
+    }
+
+    .slide-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .slide-card {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        font-size: 2rem;
+        z-index: 20;
+    }
+
+    .prev-btn {
+        left: 5px;
+    }
+
+    .next-btn {
+        right: 5px;
+    }
+
+    .nav-btn:hover {
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .component-visual {
+        font-size: 3rem;
+    }
+
+    .component-name {
+        font-size: 1.4rem;
+    }
+
+    .specs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-section {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+/* Scanline Effect */
+.slideshow-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Corner Decorations */
+.slideshow-container::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    border-radius: 20px;
+    pointer-events: none;
+}
+
